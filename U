@@ -1,0 +1,49 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+dimensions      [0 1 -1 0 0 0 0];
+internalField   uniform (0 0 0);
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform (10 0 0);  // Updated to 10 m/s magnitude, normal to boundary
+    }
+    outlet
+    {
+        type            zeroGradient;
+    }
+    blade
+    {
+        type            rotatingWallVelocity;
+        origin          (0 0 0);  // Rotation center; adjust if needed
+        axis            (0 0 1);  // z-axis
+        omega           104.72;   // 1000 RPM = 1000 * 2 * pi / 60
+        value           uniform (0 0 0);
+    }
+    "blade:.*"  // Matches blade:29 to blade:33
+    {
+        type            rotatingWallVelocity;
+        origin          (0 0 0);
+        axis            (0 0 1);
+        omega           104.72;
+        value           uniform (0 0 0);
+    }
+    casing
+    {
+        type            noSlip;
+    }
+}

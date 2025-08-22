@@ -1,0 +1,56 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2506                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      epsilon;
+}
+dimensions      [0 2 -3 0 0 0 0];
+internalField   uniform 0.1386;  // Updated: Cmu^0.75 * k^1.5 / l, k=0.015, l based on turbulent viscosity ratio
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform 0.1386;  // Updated
+    }
+    outlet
+    {
+        type            zeroGradient;
+    }
+    blade
+    {
+        type            epsilonWallFunction;
+        value           uniform 0;
+        Cmu             0.09;
+        kappa           0.41;
+        E               9.8;
+        Prt             0.85;
+    }
+    "blade:.*"
+    {
+        type            epsilonWallFunction;
+        value           uniform 0;
+        Cmu             0.09;
+        kappa           0.41;
+        E               9.8;
+        Prt             0.85;
+    }
+    casing
+    {
+        type            epsilonWallFunction;
+        value           uniform 0;
+        Cmu             0.09;
+        kappa           0.41;
+        E               9.8;
+        Prt             0.85;
+    }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      MRFProperties;
+}
+MRF1
+{
+    cellZone        mrf-mrf;
+    active          yes;
+    origin          (0 0 0);  // Rotation center; adjust if needed
+    axis            (0 0 1);  // z-axis
+    omega           104.72;   // 1000 RPM = 1000 * 2 * pi / 60
+}
